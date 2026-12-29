@@ -1,0 +1,19 @@
+yaml
+name: Build jar
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o croc5s-utility-for-donutsmp.zip -d mod
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.6.0' }
+      - run: gradle build
+        working-directory: mod
+      - uses: actions/upload-artifact@v4
+        with: { name: croc5s-utility-for-donutsmp, path: mod/build/libs/*.jar }
+Click the green Commit changes button, and again in the box that pops up.
+Click the Actions tab at the top and wait a few minutes until the yellow circle changes.
