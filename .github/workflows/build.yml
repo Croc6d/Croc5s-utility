@@ -1,4 +1,3 @@
-yaml
 name: Build jar
 on: [push, workflow_dispatch]
 jobs:
@@ -15,5 +14,3 @@ jobs:
         working-directory: mod
       - uses: actions/upload-artifact@v4
         with: { name: croc5s-utility-for-donutsmp, path: mod/build/libs/*.jar }
-Click the green Commit changes button, and again in the box that pops up.
-Click the Actions tab at the top and wait a few minutes until the yellow circle changes.
